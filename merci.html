@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merci — NAMMA Skin Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fcf8f6;
+            --soft-pink: #f6e6e8;
+            --accent-pink: #d88b9e;
+            --text-dark: #231c1e;
+            --text-muted: #6e5e62;
+            --border-light: #eedcdf;
+            --white: #ffffff;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-logo-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .bg-logo-mark {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            color: #c86d84;
+            opacity: 0.11;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 6px;
+        }
+
+        .bg-logo-mark--center {
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            font-size: clamp(92px, 15vw, 195px);
+            font-weight: 500;
+        }
+
+        .bg-logo-circle {
+            width: 0.72em;
+            height: 0.72em;
+            border: 0.035em solid currentColor;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.58em;
+            font-weight: 600;
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-pink);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            background: #fff9fa;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+            color: var(--text-dark);
+            letter-spacing: 1.5px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+        }
+
+        .thank-card {
+            max-width: 540px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(45, 30, 34, 0.05);
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: var(--soft-pink);
+            border: 1px solid var(--accent-pink);
+            color: var(--text-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            text-decoration: none;
+            background: #2f2a2b;
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-pink);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.96);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-logo-layer" aria-hidden="true">
+        <div class="bg-logo-mark bg-logo-mark--center">
+            <span class="bg-logo-circle">N</span>
+            <span>NAMMA</span>
+        </div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <div class="logo-badge">N</div>
+            <span class="logo-text">NAMMA</span>
+        </a>
+    </header>
+
+    <main>
+        <div class="thank-card">
+            <span class="badge-pill">🌸 Confirmation</span>
+            <h1>Merci pour votre confiance</h1>
+            <p>Votre demande ou commande a bien été transmise à <strong>NAMMA Skin Care</strong>. Nous revenons vers vous très rapidement.</p>
+            <a href="index.html" class="btn-primary">← Retour au catalogue</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 NAMMA Skin Care. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
