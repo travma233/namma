@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAMMA Skin Care — Catalogue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fcf8f6;
+            --soft-pink: #f6e6e8;
+            --accent-pink: #d88b9e;
+            --text-dark: #231c1e;
+            --text-muted: #6e5e62;
+            --border-light: #eedcdf;
+            --white: #ffffff;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.55;
+            position: relative;
+            overflow-x: hidden;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        body.page-loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.page-leaving {
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+        }
+
+        /* Background Brand Logo Watermark */
+        .bg-logo-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .bg-logo-mark {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            color: #c86d84;
+            opacity: 0.11;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 6px;
+            text-shadow: 0 2px 12px rgba(216, 139, 158, 0.14);
+        }
+
+        .bg-logo-mark--center {
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            font-size: clamp(96px, 16vw, 210px);
+            font-weight: 500;
+        }
+
+        .bg-logo-circle {
+            width: 0.72em;
+            height: 0.72em;
+            border: 0.035em solid currentColor;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.58em;
+            font-weight: 600;
+        }
+
+        .bg-logo-mark--top-left {
+            top: 18%;
+            left: -35px;
+            font-size: 112px;
+            transform: rotate(-18deg);
+            opacity: 0.08;
+        }
+
+        .bg-logo-mark--bottom-right {
+            bottom: 10%;
+            right: -45px;
+            font-size: 122px;
+            transform: rotate(10deg);
+            opacity: 0.08;
+        }
+
+        header,
+        .hero-wrapper,
+        main,
+        footer,
+        .toast,
+        .modal,
+        .ai-chat-launcher,
+        .ai-chat-window {
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal {
+            position: fixed;
+            z-index: 2000;
+        }
+
+        .ai-chat-launcher,
+        .ai-chat-window {
+            position: fixed;
+            z-index: 2500;
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 3000;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-pink);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            background: #fff9fa;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+            color: var(--text-dark);
+            letter-spacing: 1.5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-btn {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            border-color: var(--accent-pink);
+            background: var(--soft-pink);
+        }
+
+        .order-top-btn {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .order-top-btn:hover {
+            background: var(--text-dark);
+            color: var(--white);
+            border-color: var(--text-dark);
+        }
+
+        /* Hero Banner */
+        .hero-wrapper {
+            background: linear-gradient(120deg, rgba(246, 228, 231, 0.9) 0%, rgba(251, 240, 242, 0.9) 55%, rgba(243, 226, 230, 0.9) 100%);
+            border-bottom: 1px solid var(--border-light);
+            padding: 54px 20px;
+            text-align: center;
+        }
+
+        .hero {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .hero-sticker {
+            display: inline-block;
+            background: var(--white);
+            color: var(--accent-pink);
+            border: 1.5px solid var(--border-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            transform: rotate(-2deg);
+            box-shadow: 0 4px 12px rgba(216, 139, 158, 0.16);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 15.5px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 48px 20px 60px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .floral-ornament {
+            color: #c9a7ae;
+            font-size: 18px;
+            letter-spacing: 3px;
+            user-select: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Filter & Search Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .filter-sticker {
+            background: var(--white);
+            border: 1.5px solid var(--border-light);
+            color: var(--text-muted);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(45, 30, 34, 0.03);
+        }
+
+        .filter-sticker:hover {
+            border-color: var(--accent-pink);
+            color: var(--text-dark);
+            transform: translateY(-1px);
+        }
+
+        .filter-sticker.active {
+            background: var(--soft-pink);
+            border-color: var(--accent-pink);
+            color: var(--text-dark);
+            transform: rotate(-1.5deg);
+            box-shadow: 0 6px 14px rgba(216, 139, 158, 0.18);
+        }
+
+        .search-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 380px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.96);
+            font-size: 13.5px;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 3px rgba(216, 139, 158, 0.14);
+        }
+
+        .empty-search-msg {
+            display: none;
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px dashed var(--border-light);
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+
+        .empty-search-msg.visible {
+            display: block;
+        }
+
+        /* 3-Column Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 6px 20px rgba(45, 30, 34, 0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card.hidden-card {
+            display: none;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(216, 139, 158, 0.14);
+        }
+
+        /* Sticker Area */
+        .sticker-zone {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fdf5f7 0%, #f7e6ea 100%);
+            border: 1px dashed #e6c6ce;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sticker-zone--rose {
+            background: linear-gradient(135deg, #fff4f6 0%, #f9e1e6 100%);
+        }
+
+        .sticker-zone--nude {
+            background: linear-gradient(135deg, #fdf8f4 0%, #f6eae0 100%);
+        }
+
+        .sticker-zone--blush {
+            background: linear-gradient(135deg, #fcf4f9 0%, #f4e3ee 100%);
+        }
+
+        .product-sticker {
+            background: var(--white);
+            border: 2px solid var(--accent-pink);
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 8px 18px rgba(216, 139, 158, 0.2);
+            transform: rotate(-3deg);
+            transition: var(--transition);
+        }
+
+        .product-card:nth-child(even) .product-sticker {
+            transform: rotate(2.5deg);
+        }
+
+        .product-card:hover .product-sticker {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .sticker-emoji {
+            font-size: 36px;
+            line-height: 1.1;
+        }
+
+        .sticker-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-dark);
+        }
+
+        .sticker-tag {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .volume-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .quick-view-pill {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            transition: var(--transition);
+        }
+
+        .sticker-zone:hover .quick-view-pill {
+            background: var(--soft-pink);
+            border-color: var(--accent-pink);
+        }
+
+        .product-body {
+            padding: 2px 4px 4px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .product-title:hover {
+            color: #b86278;
+        }
+
+        .product-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .buy-btn {
+            background: #2f2a2b;
+            color: var(--white);
+            border: none;
+            padding: 7px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .buy-btn:hover {
+            background: var(--accent-pink);
+        }
+
+        /* Perks Stickers Row */
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .perk-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(45, 30, 34, 0.03);
+        }
+
+        .perk-badge {
+            background: var(--soft-pink);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 18px;
+            transform: rotate(-3deg);
+            flex-shrink: 0;
+        }
+
+        .perk-card strong {
+            display: block;
+            font-size: 13.5px;
+            color: var(--text-dark);
+        }
+
+        .perk-card span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Family Sticker Banner */
+        .family-banner {
+            margin-top: 24px;
+            background: linear-gradient(90deg, rgba(248, 236, 238, 0.94) 0%, rgba(252, 244, 245, 0.94) 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 4px 16px rgba(45, 30, 34, 0.03);
+        }
+
+        .family-sticker-badge {
+            background: var(--white);
+            border: 2px solid var(--accent-pink);
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            transform: rotate(-2.5deg);
+            white-space: nowrap;
+            box-shadow: 0 6px 14px rgba(216, 139, 158, 0.16);
+        }
+
+        .family-banner-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .family-banner-text p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .family-banner-ornament {
+            font-size: 26px;
+            color: #d6b6bd;
+            user-select: none;
+        }
+
+        /* Floating AI Chat Widget */
+        .ai-chat-launcher {
+            right: 22px;
+            bottom: 22px;
+            background: #2f2a2b;
+            color: var(--white);
+            border: 2px solid var(--accent-pink);
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 26px rgba(35, 28, 30, 0.22);
+            transition: var(--transition);
+        }
+
+        .ai-chat-launcher:hover {
+            background: var(--accent-pink);
+            transform: translateY(-2px);
+        }
+
+        .ai-chat-window {
+            right: 22px;
+            bottom: 82px;
+            width: 360px;
+            max-width: calc(100vw - 32px);
+            height: 490px;
+            max-height: calc(100vh - 110px);
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            box-shadow: 0 18px 42px rgba(35, 28, 30, 0.18);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ai-chat-window.open {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            background: linear-gradient(120deg, #f6e4e7 0%, #fbf0f2 100%);
+            border-bottom: 1px solid var(--border-light);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-header-info strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .ai-chat-header-info span {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .ai-chat-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #fffdfd;
+        }
+
+        .chat-msg {
+            max-width: 84%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 13px;
+            line-height: 1.45;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .chat-msg--bot {
+            align-self: flex-start;
+            background: #fdf6f8;
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg--user {
+            align-self: flex-end;
+            background: #2f2a2b;
+            color: var(--white);
+            border-bottom-right-radius: 4px;
+        }
+
+        .ai-chat-input-row {
+            border-top: 1px solid var(--border-light);
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            background: var(--white);
+        }
+
+        .ai-chat-input {
+            flex: 1;
+            border: 1px solid var(--border-light);
+            border-radius: 999px;
+            padding: 9px 14px;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .ai-chat-input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+        }
+
+        .ai-chat-send {
+            background: var(--accent-pink);
+            color: var(--white);
+            border: none;
+            border-radius: 999px;
+            padding: 0 15px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .ai-chat-send:hover {
+            background: #c57489;
+        }
+
+        .ai-chat-send:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Toast Notification */
+        .toast {
+            bottom: 24px;
+            right: 170px;
+            background: var(--text-dark);
+            color: var(--white);
+            border: 1.5px solid var(--accent-pink);
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(35, 28, 30, 0.2);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            inset: 0;
+            background: rgba(35, 28, 30, 0.45);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 16px;
+            max-width: 470px;
+            width: 100%;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Free Shipping Progress Bar */
+        .shipping-box {
+            background: #fdf6f8;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+        }
+
+        .shipping-text {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 7px;
+        }
+
+        .shipping-track {
+            width: 100%;
+            height: 7px;
+            background: #eedcdf;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .shipping-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-pink);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .cart-items-list {
+            max-height: 230px;
+            overflow-y: auto;
+            margin: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--accent-pink);
+            background: var(--soft-pink);
+        }
+
+        .checkout-btn {
+            background: #2f2a2b;
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            margin-top: 14px;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background: var(--accent-pink);
+        }
+
+        /* Quick View Details */
+        .qv-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .qv-pill {
+            background: var(--soft-pink);
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .qv-block {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .qv-block strong {
+            display: block;
+            color: var(--text-dark);
+            font-size: 12.5px;
+            margin-bottom: 2px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            padding: 24px 20px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .products-grid,
+            .perks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .products-grid,
+            .perks-grid {
+                grid-template-columns: 1fr;
+            }
+            .family-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .family-banner-ornament {
+                display: none;
+            }
+            .toast {
+                right: 16px;
+                bottom: 78px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Brand Logo Watermark -->
+    <div class="bg-logo-layer" aria-hidden="true">
+        <div class="bg-logo-mark bg-logo-mark--top-left">
+            <span class="bg-logo-circle">N</span>
+        </div>
+        <div class="bg-logo-mark bg-logo-mark--center">
+            <span class="bg-logo-circle">N</span>
+            <span>NAMMA</span>
+        </div>
+        <div class="bg-logo-mark bg-logo-mark--bottom-right">
+            <span class="bg-logo-circle">N</span>
+        </div>
+    </div>
+
+    <header>
+        <a href="#" class="logo-container">
+            <div class="logo-badge">N</div>
+            <span class="logo-text">NAMMA</span>
+        </a>
+
+        <nav id="main-nav">
+            <a href="#" class="active">Accueil</a>
+            <a href="#catalog">Catalogue</a>
+            <a href="#about">À propos</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="cart-btn" onclick="openCartModal()">
+                🛒 Panier (<span id="cart-count">0</span>)
+            </button>
+            <a href="checkout.html" class="order-top-btn">Commander ➔</a>
+        </div>
+    </header>
+
+    <section class="hero-wrapper">
+        <div class="hero">
+            <span class="hero-sticker">✨ Édition Douceur • Rose &amp; Karité</span>
+            <h1>NAMMA Skin Care</h1>
+            <p>Des soins doux à l'extrait de rose, à l'aloe vera et au beurre de karité</p>
+        </div>
+    </section>
+
+    <main class="container" id="catalog">
+        <div class="section-heading">
+            <span class="floral-ornament">❧ ❦</span>
+            <h2 class="section-title">Nos Produits</h2>
+            <span class="floral-ornament">❦ ❧</span>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrer les produits">
+            <button class="filter-sticker active" data-filter="all" onclick="setCategory('all', this)">🌸 Tous (8)</button>
+            <button class="filter-sticker" data-filter="visage-levres" onclick="setCategory('visage-levres', this)">✨ Visage &amp; Lèvres</button>
+            <button class="filter-sticker" data-filter="corps-mains" onclick="setCategory('corps-mains', this)">🧴 Corps &amp; Mains</button>
+            <button class="filter-sticker" data-filter="cheveux" onclick="setCategory('cheveux', this)">💧 Cheveux</button>
+            <button class="filter-sticker" data-filter="parfums" onclick="setCategory('parfums', this)">🌹 Parfums</button>
+        </div>
+
+        <div class="search-row">
+            <input
+                type="search"
+                id="product-search"
+                class="search-input"
+                placeholder="Rechercher un soin (rose, karité, sérum, parfum, masque...)"
+                oninput="applyFilters()"
+            >
+        </div>
+
+        <div id="empty-search-msg" class="empty-search-msg">
+            Aucun produit trouvé pour votre recherche.
+        </div>
+
+        <div class="products-grid">
+            <!-- 1. Sérum Visage -->
+            <div class="product-card" data-category="visage-levres">
+                <div class="sticker-zone sticker-zone--rose" onclick="openQuickView(0)">
+                    <span class="volume-badge">30 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">✨</span>
+                        <span class="sticker-label">Éclat Visage</span>
+                    </div>
+                    <span class="sticker-tag">Hydratation légère</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(0)">Sérum Visage</h3>
+                        <p class="product-desc">Éclat naturel et hydratation légère au quotidien.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">16.00 €</span>
+                        <button class="buy-btn" onclick="addToCart('Sérum Visage', 16.00)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Gel Douche Douceur Absolue -->
+            <div class="product-card" data-category="corps-mains">
+                <div class="sticker-zone sticker-zone--blush" onclick="openQuickView(1)">
+                    <span class="volume-badge">250 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">🌹</span>
+                        <span class="sticker-label">Douceur Rose</span>
+                    </div>
+                    <span class="sticker-tag">Nettoyant apaisant</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(1)">Gel Douche Douceur Absolue</h3>
+                        <p class="product-desc">Nettoyant délicat à la rose qui laisse la peau souple.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">11.50 €</span>
+                        <button class="buy-btn" onclick="addToCart('Gel Douche Douceur Absolue', 11.50)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Lait Corps Velours Rose & Aloe -->
+            <div class="product-card" data-category="corps-mains">
+                <div class="sticker-zone sticker-zone--nude" onclick="openQuickView(2)">
+                    <span class="volume-badge">250 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">🧴</span>
+                        <span class="sticker-label">Velours Aloe</span>
+                    </div>
+                    <span class="sticker-tag">Confort longue durée</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(2)">Lait Corps Velours Rose &amp; Aloe</h3>
+                        <p class="product-desc">Texture fondante et non collante pour une peau douce.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">12.50 €</span>
+                        <button class="buy-btn" onclick="addToCart('Lait Corps Velours Rose & Aloe', 12.50)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Crème Mains Karité & Rose -->
+            <div class="product-card" data-category="corps-mains">
+                <div class="sticker-zone sticker-zone--rose" onclick="openQuickView(3)">
+                    <span class="volume-badge">75 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">🤲</span>
+                        <span class="sticker-label">Karité Mains</span>
+                    </div>
+                    <span class="sticker-tag">Format sac</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(3)">Crème Mains Karité &amp; Rose</h3>
+                        <p class="product-desc">Nourrit intensément et protège les mains sèches.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">9.50 €</span>
+                        <button class="buy-btn" onclick="addToCart('Crème Mains Karité & Rose', 9.50)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Baume Lèvres Velours -->
+            <div class="product-card" data-category="visage-levres">
+                <div class="sticker-zone sticker-zone--blush" onclick="openQuickView(4)">
+                    <span class="volume-badge">15 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">💋</span>
+                        <span class="sticker-label">Baume Lèvres</span>
+                    </div>
+                    <span class="sticker-tag">Fini velouté</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(4)">Baume Lèvres Velours</h3>
+                        <p class="product-desc">Adoucit et repulpe les lèvres avec un voile subtil.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">8.00 €</span>
+                        <button class="buy-btn" onclick="addToCart('Baume Lèvres Velours', 8.00)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Brume Capillaire & Corps -->
+            <div class="product-card" data-category="cheveux">
+                <div class="sticker-zone sticker-zone--nude" onclick="openQuickView(5)">
+                    <span class="volume-badge">100 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">💧</span>
+                        <span class="sticker-label">Brume Rose</span>
+                    </div>
+                    <span class="sticker-tag">Fraîcheur florale</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(5)">Brume Capillaire &amp; Corps</h3>
+                        <p class="product-desc">Parfume délicatement la chevelure et la peau.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">14.00 €</span>
+                        <button class="buy-btn" onclick="addToCart('Brume Capillaire & Corps', 14.00)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Eau de Parfum Velours de Rose -->
+            <div class="product-card" data-category="parfums">
+                <div class="sticker-zone sticker-zone--rose" onclick="openQuickView(6)">
+                    <span class="volume-badge">50 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">🌸</span>
+                        <span class="sticker-label">Velours de Rose</span>
+                    </div>
+                    <span class="sticker-tag">Floral poudré</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(6)">Eau de Parfum Velours de Rose</h3>
+                        <p class="product-desc">Parfum floral et poudré tout en douceur aux pétales de rose.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">19.50 €</span>
+                        <button class="buy-btn" onclick="addToCart('Eau de Parfum Velours de Rose', 19.50)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Masque Visage Tissu Éclat Velours -->
+            <div class="product-card" data-category="visage-levres">
+                <div class="sticker-zone sticker-zone--blush" onclick="openQuickView(7)">
+                    <span class="volume-badge">25 ml</span>
+                    <div class="product-sticker">
+                        <span class="sticker-emoji">🧖‍♀️</span>
+                        <span class="sticker-label">Masque Tissu</span>
+                    </div>
+                    <span class="sticker-tag">Rose &amp; Aloe Vera</span>
+                    <span class="quick-view-pill">Aperçu</span>
+                </div>
+                <div class="product-body">
+                    <div>
+                        <h3 class="product-title" onclick="openQuickView(7)">Masque Visage Tissu Éclat Velours</h3>
+                        <p class="product-desc">Masque tissu à appliquer sur le visage pour hydrater et apaiser.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">6.50 €</span>
+                        <button class="buy-btn" onclick="addToCart('Masque Visage Tissu Éclat Velours', 6.50)">Ajouter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="perks-grid">
+            <div class="perk-card">
+                <span class="perk-badge">🌸</span>
+                <div>
+                    <strong>Formules douces</strong>
+                    <span>Rose, aloe vera &amp; karité</span>
+                </div>
+            </div>
+            <div class="perk-card">
+                <span class="perk-badge">🚚</span>
+                <div>
+                    <strong>Livraison offerte dès 45 €</strong>
+                    <span>Expédition soignée en France</span>
+                </div>
+            </div>
+            <div class="perk-card">
+                <span class="perk-badge">✨</span>
+                <div>
+                    <strong>Rituel sensoriel</strong>
+                    <span>Textures fondantes au quotidien</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="family-banner" id="about">
+            <div class="family-banner-text">
+                <h3>L'esprit NAMMA Skin Care</h3>
+                <p>Des soins inspirés par la douceur florale et le confort de la peau, pensés pour transformer chaque geste du quotidien en un moment apaisant.</p>
+            </div>
+            <span class="family-sticker-badge">🌹 Rose &amp; Aloe</span>
+            <span class="family-banner-ornament">❦</span>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NAMMA Skin Care — Tous droits réservés.
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal" onclick="if(event.target === this) closeCartModal()">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCartModal()">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 12px;">Votre Panier</h2>
+
+            <div class="shipping-box">
+                <div id="shipping-text" class="shipping-text">Livraison offerte dès 45,00 €</div>
+                <div class="shipping-track">
+                    <div id="shipping-fill" class="shipping-fill"></div>
+                </div>
+            </div>
+
+            <div id="cart-items-list" class="cart-items-list"></div>
+
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px;">
+                <span>Total</span>
+                <span id="cart-total">0.00 €</span>
+            </div>
+
+            <a href="checkout.html" class="checkout-btn">Passer la commande</a>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="qv-modal" class="modal" onclick="if(event.target === this) closeQuickView()">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeQuickView()">&times;</span>
+            <div class="qv-meta">
+                <span id="qv-volume" class="qv-pill"></span>
+                <span id="qv-tag" class="qv-pill"></span>
+            </div>
+            <h2 id="qv-title" style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 6px;"></h2>
+            <p id="qv-desc" style="font-size: 13.5px; color: var(--text-muted);"></p>
+
+            <div class="qv-block">
+                <strong>Ingrédients clés</strong>
+                <span id="qv-ingredients"></span>
+            </div>
+
+            <div class="qv-block">
+                <strong>Conseil d'utilisation</strong>
+                <span id="qv-usage"></span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <span id="qv-price" style="font-size: 18px; font-weight: 700;"></span>
+                <button id="qv-add-btn" class="buy-btn" style="padding: 9px 20px;">Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Chat Widget -->
+    <button class="ai-chat-launcher" onclick="toggleChat()">💬 Conseiller NAMMA</button>
+
+    <div id="ai-chat-window" class="ai-chat-window">
+        <div class="ai-chat-header">
+            <div class="ai-chat-header-info">
+                <strong>Conseiller NAMMA</strong>
+                <span>Aide • Ціни • Догляд</span>
+            </div>
+            <button class="ai-chat-close" onclick="toggleChat()">&times;</button>
+        </div>
+        <div id="ai-chat-messages" class="ai-chat-messages">
+            <div class="chat-msg chat-msg--bot">Bonjour ! Je peux vous aider en français ou en ukrainien. / Привіт! Запитуйте про догляд, ціни, склад чи доставку.</div>
+        </div>
+        <div class="ai-chat-input-row">
+            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Posez une question / Задайте питання..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button id="ai-chat-send" class="ai-chat-send" onclick="sendChatMessage()">Envoyer</button>
+        </div>
+    </div>
+
+    <script>
+        const PRODUCTS = [
+            {
+                name: 'Sérum Visage',
+                price: 16.00,
+                volume: '30 ml',
+                category: 'visage-levres',
+                tag: 'Hydratation légère',
+                desc: 'Éclat naturel et hydratation légère au quotidien.',
+                ingredients: 'Extrait de rose de Damas, aloe vera bio, glycérine végétale.',
+                usage: 'Appliquer 2 à 3 gouttes matin et soir sur peau propre avant la crème.'
+            },
+            {
+                name: 'Gel Douche Douceur Absolue',
+                price: 11.50,
+                volume: '250 ml',
+                category: 'corps-mains',
+                tag: 'Nettoyant apaisant',
+                desc: 'Nettoyant délicat à la rose qui laisse la peau souple.',
+                ingredients: 'Eau florale de rose, aloe vera, bases lavantes douces.',
+                usage: 'Faire mousser sur peau humide sous la douche puis rincer abondamment.'
+            },
+            {
+                name: 'Lait Corps Velours Rose & Aloe',
+                price: 12.50,
+                volume: '250 ml',
+                category: 'corps-mains',
+                tag: 'Confort longue durée',
+                desc: 'Texture fondante et non collante pour une peau douce.',
+                ingredients: 'Aloe vera apaisant, extrait de rose, beurre de karité.',
+                usage: 'Masser délicatement sur l’ensemble du corps après la douche.'
+            },
+            {
+                name: 'Crème Mains Karité & Rose',
+                price: 9.50,
+                volume: '75 ml',
+                category: 'corps-mains',
+                tag: 'Format sac',
+                desc: 'Nourrit intensément et protège les mains sèches.',
+                ingredients: 'Beurre de karité nourrissant, rose douce, vitamine E.',
+                usage: 'Appliquer dès que le besoin se fait sentir, sans effet gras.'
+            },
+            {
+                name: 'Baume Lèvres Velours',
+                price: 8.00,
+                volume: '15 ml',
+                category: 'visage-levres',
+                tag: 'Fini velouté',
+                desc: 'Adoucit et repulpe les lèvres avec un voile subtil.',
+                ingredients: 'Beurre de karité, cire végétale, arôme rose délicat.',
+                usage: 'Déposer une noisette sur les lèvres tout au long de la journée.'
+            },
+            {
+                name: 'Brume Capillaire & Corps',
+                price: 14.00,
+                volume: '100 ml',
+                category: 'cheveux',
+                tag: 'Fraîcheur florale',
+                desc: 'Parfume délicatement la chevelure et la peau.',
+                ingredients: 'Hydrolat de rose, glycérine hydratante, notes florales légères.',
+                usage: 'Vaporiser à 20 cm sur les longueurs de cheveux et sur la peau.'
+            },
+            {
+                name: 'Eau de Parfum Velours de Rose',
+                price: 19.50,
+                volume: '50 ml',
+                category: 'parfums',
+                tag: 'Floral poudré',
+                desc: 'Parfum floral et poudré tout en douceur aux pétales de rose.',
+                ingredients: 'Pétales de rose délicats, accords poudrés, fond chaleureux.',
+                usage: 'Vaporiser sur les points de pulsation (cou, poignets, nuque).'
+            },
+            {
+                name: 'Masque Visage Tissu Éclat Velours',
+                price: 6.50,
+                volume: '25 ml',
+                category: 'visage-levres',
+                tag: 'Rose & Aloe Vera',
+                desc: 'Masque tissu à appliquer sur le visage pour hydrater et apaiser.',
+                ingredients: 'Essence hydratante à la rose et à l’aloe vera sur support tissu doux.',
+                usage: 'Déplier et poser sur le visage propre pendant 15 minutes, puis retirer et faire pénétrer l’excédent.'
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('namma_cart') || '[]');
+        let activeCategory = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(() => document.body.classList.add('page-loaded'));
+            updateCartUI();
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function setCategory(category, btn) {
+            activeCategory = category;
+            document.querySelectorAll('.filter-sticker').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = (document.getElementById('product-search').value || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+                const textMatch = !query || card.textContent.toLowerCase().includes(query);
+                const show = catMatch && textMatch;
+                card.classList.toggle('hidden-card', !show);
+                if (show) visibleCount++;
+            });
+
+            document.getElementById('empty-search-msg').classList.toggle('visible', visibleCount === 0);
+        }
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`Ajouté : ${name}`);
+        }
+
+        function changeQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            updateCartUI();
+            renderCartModal();
+        }
+
+        function saveCart() {
+            localStorage.setItem('namma_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function openCartModal() {
+            renderCartModal();
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function renderCartModal() {
+            const list = document.getElementById('cart-items-list');
+            const totalEl = document.getElementById('cart-total');
+            const shippingText = document.getElementById('shipping-text');
+            const shippingFill = document.getElementById('shipping-fill');
+
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-muted); font-size: 13.5px; padding: 10px 0;">Votre panier est vide.</p>';
+                totalEl.textContent = '0.00 €';
+                shippingText.textContent = 'Livraison offerte dès 45,00 €';
+                shippingFill.style.width = '0%';
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = cart.map((item, idx) => {
+                const lineTotal = item.price * item.qty;
+                total += lineTotal;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <span style="color: var(--text-muted); font-size: 12px;">${lineTotal.toFixed(2)} €</span>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `${total.toFixed(2)} €`;
+            const threshold = 45;
+            const pct = Math.min(100, (total / threshold) * 100);
+            shippingFill.style.width = `${pct}%`;
+
+            if (total >= threshold) {
+                shippingText.textContent = '✨ Livraison offerte débloquée !';
+            } else {
+                const remaining = (threshold - total).toFixed(2).replace('.', ',');
+                shippingText.textContent = `Plus que ${remaining} € pour la livraison offerte`;
+            }
+        }
+
+        function openQuickView(index) {
+            const p = PRODUCTS[index];
+            if (!p) return;
+            document.getElementById('qv-volume').textContent = p.volume;
+            document.getElementById('qv-tag').textContent = p.tag;
+            document.getElementById('qv-title').textContent = p.name;
+            document.getElementById('qv-desc').textContent = p.desc;
+            document.getElementById('qv-ingredients').textContent = p.ingredients;
+            document.getElementById('qv-usage').textContent = p.usage;
+            document.getElementById('qv-price').textContent = `${p.price.toFixed(2)} €`;
+
+            const addBtn = document.getElementById('qv-add-btn');
+            addBtn.onclick = () => {
+                addToCart(p.name, p.price);
+                closeQuickView();
+            };
+
+            document.getElementById('qv-modal').style.display = 'flex';
+        }
+
+        function closeQuickView() {
+            document.getElementById('qv-modal').style.display = 'none';
+        }
+
+        function toggleChat() {
+            document.getElementById('ai-chat-window').classList.toggle('open');
+        }
+
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function isUkrainianQuery(text) {
+            if (/[а-яіїєґ]/i.test(text)) return true;
+            const q = normalizeText(text);
+            const uaWords = [
+                'cina', 'skilky', 'krem', 'syrovatka', 'serum', 'maska', 'parfum',
+                'dostavka', 'koshyk', 'zamovyty', 'sklad', 'yak', 'shcho', 'de',
+                'pryvit', 'dobryi', 'dopomozhy', 'rutina', 'dohl', 'tilo', 'oblychchia'
+            ];
+            return uaWords.some(w => new RegExp(`\\b${w}\\b`, 'i').test(q));
+        }
+
+        function findMatchedProducts(query) {
+            const q = normalizeText(query);
+            const aliasMap = {
+                'syrovatka': 'serum',
+                'syrovatku': 'serum',
+                'syrovatky': 'serum',
+                'maska': 'masque',
+                'masku': 'masque',
+                'masky': 'masque',
+                'parfum': 'parfum',
+                'parfumy': 'parfum',
+                'dukh': 'parfum',
+                'krem': 'creme',
+                'kremy': 'creme',
+                'molochko': 'lait',
+                'gel': 'gel',
+                'dush': 'douche',
+                'guby': 'levres',
+                'gub': 'levres',
+                'volossia': 'cheveux',
+                'volossya': 'cheveux',
+                'brume': 'brume',
+                'sprei': 'brume',
+                'sprey': 'brume'
+            };
+
+            const expanded = q.replace(/[а-яіїєґa-z0-9]+/g, token => aliasMap[token] || token);
+            const words = expanded.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+
+            return PRODUCTS.filter(p => {
+                const hay = normalizeText(`${p.name} ${p.tag} ${p.desc} ${p.ingredients} ${p.usage} ${p.category}`);
+                return hay.includes(expanded) || words.some(w => hay.includes(w));
+            });
+        }
+
+        function generateAdvisorReply(rawText) {
+            const q = normalizeText(rawText);
+            const ua = isUkrainianQuery(rawText);
+
+            if (/^(bonjour|salut|coucou|bonsoir|hello|hi|pryvit|dobryi den|добрий день|привіт)/.test(q.trim())) {
+                return ua
+                    ? 'Привіт! Я допоможу підібрати засоби NAMMA, підкажу ціни, склад, спосіб нанесення, доставку або скласти рутину догляду. Що вас цікавить?'
+                    : 'Bonjour ! Je peux vous renseigner sur nos 8 soins NAMMA, leurs prix, leurs ingrédients, leur utilisation, la livraison ou composer une routine. Que souhaitez-vous savoir ?';
+            }
+
+            if (q.includes('livraison') || q.includes('frais') || q.includes('port') || q.includes('expedition') || q.includes('45') || q.includes('dostavk')) {
+                return ua
+                    ? 'Безкоштовна доставка діє від 45,00 € замовлення. Слідкувати за залишком суми можна безпосередньо у кошику.'
+                    : 'La livraison est offerte dès 45,00 € d’achat. Vous pouvez suivre votre progression vers la livraison gratuite directement dans votre panier.';
+            }
+
+            if (q.includes('panier') || q.includes('commander') || q.includes('payer') || q.includes('commande') || q.includes('koshyk') || q.includes('zamov')) {
+                const count = cart.reduce((s, i) => s + i.qty, 0);
+                const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2).replace('.', ',');
+                return ua
+                    ? `Зараз у кошику ${count} од. товару на суму ${total} €. Натисніть «Panier» вгорі, щоб змінити кількість, або «Commander ➔», щоб перейти до оформлення.`
+                    : `Votre panier contient actuellement ${count} article(s) pour un total de ${total} €. Cliquez sur « Panier » en haut pour ajuster les quantités ou sur « Commander » pour finaliser.`;
+            }
+
+            if (q.includes('prix') || q.includes('tarif') || q.includes('combien') || q.includes('liste') || q.includes('tous les produits') || q.includes('catalogue') || q.includes('cina') || q.includes('skilky') || q.includes('kataloh')) {
+                const lines = PRODUCTS.map(p => `• ${p.name} (${p.volume}) — ${p.price.toFixed(2).replace('.', ',')} €`);
+                return ua
+                    ? 'Ось усі 8 засобів NAMMA та їхні ціни:\n' + lines.join('\n')
+                    : 'Voici nos 8 produits NAMMA et leurs tarifs :\n' + lines.join('\n');
+            }
+
+            if (q.includes('routine') || q.includes('conseil') || q.includes('quoi choisir') || q.includes('recommande') || q.includes('rutyn') || q.includes('porad') || q.includes('shcho vybraty')) {
+                return ua
+                    ? 'Приклад базової рутини догляду:\n• Обличчя та губи: Sérum Visage (16,00 €), Masque Visage Tissu Éclat Velours (6,50 €) і Baume Lèvres Velours (8,00 €).\n• Тіло та руки: Gel Douche Douceur Absolue (11,50 €), Lait Corps Velours Rose & Aloe (12,50 €) і Crème Mains Karité & Rose (9,50 €).\n• Волосся та аромат: Brume Capillaire & Corps (14,00 €) і Eau de Parfum Velours de Rose (19,50 €).'
+                    : 'Pour une routine complète :\n• Visage & lèvres : Sérum Visage (16,00 €), Masque Visage Tissu Éclat Velours (6,50 €) et Baume Lèvres Velours (8,00 €).\n• Corps & mains : Gel Douche Douceur Absolue (11,50 €), Lait Corps Velours Rose & Aloe (12,50 €) et Crème Mains Karité & Rose (9,50 €).\n• Cheveux & parfum : Brume Capillaire & Corps (14,00 €) et Eau de Parfum Velours de Rose (19,50 €).';
+            }
+
+            if (q.includes('ingredient') || q.includes('composition') || q.includes('rose') || q.includes('aloe') || q.includes('karite') || q.includes('sklad')) {
+                const matched = findMatchedProducts(rawText);
+                if (matched.length === 1) {
+                    const p = matched[0];
+                    return ua
+                        ? `${p.name} (${p.volume}, ${p.price.toFixed(2).replace('.', ',')} €)\nСклад: ${p.ingredients}`
+                        : `${p.name} (${p.volume}) — Ingrédients : ${p.ingredients}`;
+                }
+                return ua
+                    ? 'У формулах NAMMA поєднуються екстракт троянди, алое вера та масло каріте для м’якого зволоження і комфорту шкіри. Назвіть конкретний засіб, щоб переглянути його склад.'
+                    : 'Nos formules associent principalement la rose, l’aloe vera et le beurre de karité pour apaiser, hydrater et adoucir la peau au quotidien. Demandez-moi le nom d’un produit précis pour connaître sa composition exacte !';
+            }
+
+            if (q.includes('utilisation') || q.includes('appliquer') || q.includes('comment utiliser') || q.includes('mode d emploi') || q.includes('yak vykoryst') || q.includes('yak nanosy')) {
+                const matched = findMatchedProducts(rawText);
+                if (matched.length === 1) {
+                    const p = matched[0];
+                    return ua
+                        ? `${p.name} (${p.price.toFixed(2).replace('.', ',')} €, ${p.volume})\nЗастосування: ${p.usage}`
+                        : `${p.name} (${p.price.toFixed(2).replace('.', ',')} €, ${p.volume}) — Utilisation : ${p.usage}`;
+                }
+                return ua
+                    ? 'Уточніть, будь ласка, назву засобу (сироватка, маска, молочко для тіла, крем для рук, бальзам для губ, міст чи парфум), і я підкажу, як його наносити.'
+                    : 'Précisez le produit souhaité (ex. : sérum, masque, lait corps, crème mains, baume lèvres, brume ou parfum) et je vous indiquerai son conseil d’utilisation.';
+            }
+
+            const matched = findMatchedProducts(rawText);
+            if (matched.length > 0 && matched.length <= 3) {
+                return matched.map(p => ua
+                    ? `${p.name} (${p.volume}) — ${p.price.toFixed(2).replace('.', ',')} €\nОпис: ${p.desc}\nСклад: ${p.ingredients}\nЗастосування: ${p.usage}`
+                    : `${p.name} (${p.volume}) — ${p.price.toFixed(2).replace('.', ',')} €\n${p.desc}\nIngrédients : ${p.ingredients}\nUtilisation : ${p.usage}`
+                ).join('\n\n');
+            }
+
+            return ua
+                ? `Я отримав ваше запитання («${rawText}»). У каталозі NAMMA є 8 засобів з трояндою, алое вера та каріте (ціни від 6,50 € до 19,50 €, безкоштовна доставка від 45,00 €). Запитайте про будь-який продукт, ціну, склад або догляд — охоче відповім!`
+                : `J’ai bien noté votre question (« ${rawText} »). Nos soins NAMMA associent la rose, l’aloe vera et le karité (prix de 6,50 € à 19,50 €, livraison offerte dès 45,00 €). Posez-moi une question sur un produit précis, son prix, ses ingrédients ou votre routine et je vous répondrai avec plaisir !`;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const messages = document.getElementById('ai-chat-messages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const userDiv = document.createElement('div');
+            userDiv.className = 'chat-msg chat-msg--user';
+            userDiv.textContent = text;
+            messages.appendChild(userDiv);
+            input.value = '';
+
+            const reply = generateAdvisorReply(text);
+            const botDiv = document.createElement('div');
+            botDiv.className = 'chat-msg chat-msg--bot';
+            botDiv.textContent = reply;
+            messages.appendChild(botDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>
